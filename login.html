@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE GAME CHANGE | Creative Ads</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .hero-keyart-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('https://github.com/vextom67-radical/tasweeqi-fi-safha/releases/download/site-v1/hero_keyart.jpg') center center / cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 0.25s ease-out;
+    }
+
+    #bg-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1 !important;
+      pointer-events: none !important;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+    }
+
+    .gold-black-aura {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 56%, rgba(245, 158, 11, 0.15) 0%, rgba(4, 4, 6, 0.45) 58%, rgba(4, 4, 6, 0.92) 100%);
+    }
+
+    .game-change-title {
+      font-family: 'SF Pro Display', 'SF Arabic', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 25%, #fde68a 68%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 12px 40px rgba(245, 158, 11, 0.25);
+    }
+
+    .apple-glow {
+      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.55));
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      color: #f59e0b;
+      margin-right: 4px;
+      animation: blink-cur 0.85s infinite;
+    }
+
+    @keyframes blink-cur {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#040406] text-white antialiased overflow-hidden select-none">
+  <div id="hero-keyart-bg" class="hero-keyart-bg"></div>
+  <canvas id="bg-3d-canvas"></canvas>
+  <div class="gold-black-aura"></div>
+
+  <!-- الواجهة الخارجية الشكلية -->
+  <div class="app-shell min-h-screen flex flex-col justify-between px-6 sm:px-10 py-6 max-w-7xl mx-auto">
+    <!-- الهيدر: لوجو التفاحة أعلى اليسار وتحته creative ads فقط -->
+    <header class="flex items-start justify-start" dir="ltr">
+      <div class="flex flex-col items-center gap-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-black/75 border border-amber-500/40 flex items-center justify-center apple-glow">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="goldAppleGrad" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="45%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#92400E"/>
+              </linearGradient>
+            </defs>
+            <path d="M33 14C33 9 37 5 42 5C42 10 38 14 33 14Z" fill="url(#goldAppleGrad)"/>
+            <path d="M46.5 34.5C46.5 28.8 51.1 26 51.3 25.9C48.7 22.1 44.6 21.6 43.2 21.5C39.8 21.1 36.5 23.5 34.8 23.5C33.1 23.5 30.4 21.5 27.6 21.6C23.9 21.7 20.4 23.8 18.5 27.1C14.6 33.9 17.5 44 21.3 49.5C23.2 52.2 25.4 55.2 28.3 55.1C31.1 55 32.2 53.3 35.6 53.3C39 53.3 39.9 55.1 42.9 55C45.9 54.9 47.8 52.3 49.6 49.6C51.8 46.5 52.7 43.4 52.8 43.2C52.7 43.1 46.6 40.8 46.5 34.5Z" fill="url(#goldAppleGrad)"/>
+            <path d="M27 33L31 37L37 30" stroke="#040406" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="hud-micro text-[10px] tracking-[0.22em] text-amber-300 font-bold">creative ads</span>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 flex flex-col items-center justify-between py-4 pointer-events-none">
+      <div id="reveal-wrap" class="text-center mt-2 opacity-0 translate-y-6">
+        <h1 id="game-title" class="game-change-title text-5xl sm:text-7xl md:text-8xl uppercase leading-none">
+          THE GAME CHANGE
+        </h1>
+        <p id="typed-slogan" class="typing-cursor text-sm sm:text-lg text-amber-200/95 font-bold mt-4 min-h-[1.75rem]"></p>
+      </div>
+
+      <!-- مساحة مفتوحة في الوسط للمشهد -->
+      <div class="h-48 sm:h-64"></div>
+
+      <!-- زر الدخول -->
+      <div class="flex flex-col items-center gap-4 pointer-events-auto pb-4">
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <span class="px-4 py-1.5 rounded-full text-[11px] font-bold border border-amber-400/50 bg-black/70 text-amber-200">
+            HEARTBEAT ADS
+          </span>
+          <span class="px-4 py-1.5 rounded-full text-[11px] font-bold border border-amber-400/50 bg-black/70 text-amber-200">
+            BEHAVIORAL PSYCH
+          </span>
+          <span class="px-4 py-1.5 rounded-full text-[11px] font-bold border border-amber-400/50 bg-black/70 text-amber-200">
+            ANTI-CLICHÉ 3D
+          </span>
+        </div>
+
+        <a href="./index.html" class="px-9 py-3.5 rounded-full text-sm sm:text-base font-black bg-gradient-to-r from-amber-300 via-amber-500 to-amber-600 text-black shadow-2xl shadow-amber-500/40 hover:scale-105 transition">
+          وكالتك الاعلانية الخاصة ←
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initLoginChoreography } from './login-scene3d.js';
+
+    const canvas = document.getElementById('bg-3d-canvas');
+    const revealWrap = document.getElementById('reveal-wrap');
+    const sloganEl = document.getElementById('typed-slogan');
+    const sloganText = 'عندما يصعد الملك تنتهي لعبة و تبدأ القوة';
+
+    function typeWriter(text, idx = 0) {
+      if (idx <= text.length) {
+        sloganEl.textContent = text.slice(0, idx);
+        setTimeout(() => typeWriter(text, idx + 1), 42);
+      }
+    }
+
+    function triggerReveal() {
+      if (window.gsap) {
+        gsap.to(revealWrap, {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          onComplete: () => typeWriter(sloganText)
+        });
+      } else {
+        revealWrap.style.opacity = '1';
+        revealWrap.style.transform = 'translateY(0)';
+        typeWriter(sloganText);
+      }
+    }
+
+    initLoginChoreography(canvas, { onReveal: triggerReveal });
+
+    const heroBg = document.getElementById('hero-keyart-bg');
+    window.addEventListener('mousemove', (e) => {
+      const dx = ((e.clientX / window.innerWidth) - 0.5) * -14;
+      const dy = ((e.clientY / window.innerHeight) - 0.5) * -10;
+      if (heroBg) heroBg.style.transform = `scale(1.06) translate(${dx}px, ${dy}px)`;
+    });
+  </script>
+</body>
+</html>
