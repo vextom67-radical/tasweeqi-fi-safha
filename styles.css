@@ -1,0 +1,111 @@
+:root {
+  --bg-canvas: #090a0d;
+  --surface-1: #111318;
+  --surface-2: #171a21;
+  --border-hairline: #242834;
+  --border-strong: #343a4a;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --accent-gold: #f59e0b;
+  --accent-gold-hover: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'SF Arabic', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  accent-color: var(--accent-gold);
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.28);
+  color: #fef3c7;
+}
+
+/* أسطح نظيفة بدون Blur عشوائي أو هالات نيون */
+.studio-panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+}
+
+.studio-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.studio-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.studio-input {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  color: var(--text-primary);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+}
+
+.btn-primary {
+  background: var(--accent-gold);
+  color: #090a0d;
+  font-weight: 800;
+  border-radius: 10px;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-gold-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #333948;
+  border-radius: 9999px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .studio-panel, .studio-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+}
